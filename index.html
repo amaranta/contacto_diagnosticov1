@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvadata · Solicitud de diagnóstico rápido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde: #1A6B4A;
+            --verde-l: #E8F4EE;
+            --verde-m: #2D8C63;
+            --carbon: #1E1E1E;
+            --gris: #6B7280;
+            --gris-l: #F4F5F6;
+            --borde: #D1D5DB;
+            --blanco: #FFFFFF;
+            --fondo: #FAFAF8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--fondo);
+            color: var(--carbon);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--blanco);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: var(--carbon);
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #E8F4EE;
+        }
+        .main-content {
+            padding: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid var(--borde);
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        button {
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: var(--verde-m);
+        }
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: var(--gris);
+            border-top: 1px solid var(--borde);
+        }
+        .success-box {
+            background: var(--verde-l);
+            border: 1px solid var(--verde);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .success-box h3 {
+            color: var(--verde);
+            margin-bottom: 0.5rem;
+        }
+        .btn-hidden {
+            display: none;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">Sylvadata · De la pregunta a la decisión</div>
+    </header>
+
+    <div id="formContainer" class="main-content">
+        <h3>📋 Cuéntame cómo funciona vuestra comunicación</h3>
+        <p>Responde las 10 preguntas. Al final, descargarás un archivo con tus respuestas para enviármelo.</p>
+
+        <form id="diagnosticoForm">
+            <div class="form-group">
+                <label>📛 Nombre de la organización</label>
+                <input type="text" id="org" required>
+            </div>
+            <div class="form-group">
+                <label>📧 Tu email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>1️⃣ ¿Qué tarea te quita más tiempo? (producir/analizar/coordinar)</label>
+                <input type="text" id="q1" required>
+            </div>
+            <div class="form-group">
+                <label>2️⃣ ¿Qué canal te funciona peor?</label>
+                <input type="text" id="q2" required>
+            </div>
+            <div class="form-group">
+                <label>3️⃣ ¿Qué parte de tu trabajo es menos valorada por dirección?</label>
+                <input type="text" id="q3" required>
+            </div>
+            <div class="form-group">
+                <label>4️⃣ ¿Qué tipo de contenido conecta menos con tu audiencia?</label>
+                <input type="text" id="q4" required>
+            </div>
+            <div class="form-group">
+                <label>5️⃣ ¿Qué te frustra de lo que NO puedes hacer con los datos?</label>
+                <input type="text" id="q5" required>
+            </div>
+            <div class="form-group">
+                <label>6️⃣ ¿Qué cambiarías si tuvieras libertad?</label>
+                <input type="text" id="q6" required>
+            </div>
+            <div class="form-group">
+                <label>7️⃣ ¿Hay algún canal donde deberíais estar y no estáis?</label>
+                <input type="text" id="q7" required>
+            </div>
+            <div class="form-group">
+                <label>8️⃣ ¿Qué miedo te da probar algo nuevo?</label>
+                <input type="text" id="q8" required>
+            </div>
+            <div class="form-group">
+                <label>9️⃣ ¿Cómo describirías a tu público objetivo?</label>
+                <input type="text" id="q9" required>
+            </div>
+            <div class="form-group">
+                <label>🔟 ¿Qué única cosa medirías para saber si vais bien?</label>
+                <input type="text" id="q10" required>
+            </div>
+            <button type="button" id="downloadBtn">📥 Descargar respuestas y enviar diagnóstico</button>
+        </form>
+
+        <div id="resultBox" class="success-box hidden">
+            <h3>✅ ¡Gracias por completar el diagnóstico!</h3>
+            <p>Se ha descargado un archivo <strong>diagnostico_sylvadata.txt</strong> con tus respuestas.</p>
+            <p>📧 <strong>¿Qué hacer ahora?</strong><br>
+            Adjunta ese archivo en un email a <strong>amarantanews@gmail.com</strong> y en 24-48h recibirás tu informe personalizado.</p>
+            <p>Si el archivo no se descarga automáticamente, <a href="#" id="manualDownloadLink">haz clic aquí</a>.</p>
+        </div>
+    </div>
+
+    <div class="footer">Una herramienta de Amaranta Martín · Comunicación estratégica + IA</div>
+</div>
+
+<script>
+    function generarContenido() {
+        const org = document.getElementById('org').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const qs = [1,2,3,4,5,6,7,8,9,10].map(i => document.getElementById(`q${i}`).value.trim());
+
+        if(!org || !email || qs.some(v => !v)) {
+            alert("⚠️ Por favor, completa todos los campos antes de continuar.");
+            return null;
+        }
+
+        let contenido = "=== DIAGNÓSTICO SYLVADATA ===\n\n";
+        contenido += `Organización: ${org}\n`;
+        contenido += `Email: ${email}\n\n`;
+        contenido += `1. ${qs[0]}\n`;
+        contenido += `2. ${qs[1]}\n`;
+        contenido += `3. ${qs[2]}\n`;
+        contenido += `4. ${qs[3]}\n`;
+        contenido += `5. ${qs[4]}\n`;
+        contenido += `6. ${qs[5]}\n`;
+        contenido += `7. ${qs[6]}\n`;
+        contenido += `8. ${qs[7]}\n`;
+        contenido += `9. ${qs[8]}\n`;
+        contenido += `10. ${qs[9]}\n`;
+        return contenido;
+    }
+
+    function descargarArchivo(contenido) {
+        const blob = new Blob([contenido], {type: "text/plain;charset=utf-8"});
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = "diagnostico_sylvadata.txt";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('downloadBtn').onclick = () => {
+        const contenido = generarContenido();
+        if(contenido) {
+            descargarArchivo(contenido);
+            document.getElementById('formContainer').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('resultBox').classList.remove('hidden');
+        }
+    };
+
+    document.getElementById('manualDownloadLink').onclick = (e) => {
+        e.preventDefault();
+        const contenido = generarContenido();
+        if(contenido) descargarArchivo(contenido);
+    };
+</script>
+</body>
+</html>
